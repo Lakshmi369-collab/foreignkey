@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #508bfc;
+            min-height: 100vh;
+        }
+        .card {
+            border-radius: 1rem;
+        }
+        .form-control {
+            height: 45px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+    <a class="navbar-brand" href="{% url 'home' %}">Home</a>
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-3">
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'add_course' %}">Add Course</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="{% url 'add_student' %}">Add Student</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'show_details' %}">Show Student Details</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="vh-100 d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <form method="post" action="{% url 'editdb' stud.id %}">
+                        {% csrf_token %}
+                        <h3 class="text-center mb-4">Edit Student</h3>
+
+                        <div class="mb-3">
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   value="{{ stud.student_name }}"
+                                   placeholder="Enter Name">
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="text"
+                                   name="address"
+                                   class="form-control"
+                                   value="{{ stud.student_address }}"
+                                   placeholder="Enter Address">
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="number"
+                                   name="age"
+                                   class="form-control"
+                                   value="{{ stud.student_age }}"
+                                   placeholder="Enter Age">
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="date"
+                                   name="jdate"
+                                   class="form-control"
+                                   value="{{ stud.joining_date|date:'Y-m-d' }}">
+                        </div>
+
+                        <div class="form-outline mb-4">
+                            <select name="sel">
+                                {% for c in course %}
+                                    {% if c.id == stud.course.id %}
+                                        <option value="{{ c.id }}" selected>{{ c.course_name }}</option>
+                                           
+                                    {% else %}
+                                        <option value="{{ c.id }}">{{ c.course_name }}</option>
+                                           
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            submit
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

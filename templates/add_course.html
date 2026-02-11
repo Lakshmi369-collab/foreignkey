@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Course</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #4f86f7;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #7f8c8d;
+            padding: 12px 20px;
+        }
+
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            margin-right: 25px;
+            font-size: 16px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Center card */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 50px);
+        }
+
+        .card {
+            background-color: white;
+            width: 350px;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0069d9;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'add_course' %}">Add Course</a>
+    <a href="{% url 'add_student' %}">Add Student</a>
+    <a href="{% url 'show_details' %}">Show Student Details</a>
+    
+</div>
+
+<!-- Form Card -->
+<div class="container">
+    <div class="card">
+        <h2>Add Course</h2>
+
+        <form method="post" action="{% url 'add_coursedb' %}">
+                    {% csrf_token %}
+            <input type="text" name="course" placeholder="Enter Course" required>
+            <input type="number" name="fee" placeholder="Enter Course Fee" required>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

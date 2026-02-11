@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Student Details</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+</head>
+
+<body style="background-color:#5b9fc9;">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+    <a class="navbar-brand" href="{% url 'home' %}">Home</a>
+
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-3">
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'add_course' %}">Add Course</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'add_student' %}">Add Student</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="{% url 'show_details' %}">
+                    Show Student Details
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Heading -->
+<div class="container mt-4">
+    <h2 class="text-center text-white mb-4">
+        Show Student Details
+    </h2>
+
+    <!-- Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped bg-white text-center">
+            <thead class="thead-dark">
+                <tr>
+                    <th>STUDENT NAME</th>
+                    <th>EMAIL ADDRESS</th>
+                    <th>AGE</th>
+                    <th>JOINING DATE</th>
+                    <th>COURSE</th>
+                    <th>COURSE FEE</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.student_name }}</td>
+                    <td>{{ s.student_address }}</td>
+                    <td>{{ s.student_age }}</td>
+                    <td>{{ s.joining_date }}</td>
+
+                    <td>{{ s.course.course_name }}</td>
+                    <td>{{ s.course.fee }}</td>
+                    <td>
+                        <a href="{% url 'edit' s.id %}">
+                            Edit
+                        </a>
+                        <a href="{% url 'delete' s.id %}" >
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
